@@ -1,0 +1,17 @@
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict');
+const {locate,appended,parse}=require('../runtime/host/watch.cjs');
+const root=fs.mkdtempSync(path.join(os.tmpdir(),'whale-fixture-')),id='00000000-0000-0000-0000-000000000111';
+const d=path.join(root,'sessions','project','session-'+id),plain=path.join(d,'session.v4.jsonl'),future=plain.replace('.v4.','.v99.');
+fs.mkdirSync(d,{recursive:true});fs.writeFileSync(future,'');
+assert.equal(locate(id,root),null);
+fs.writeFileSync(plain,'{}'+'\n');
+assert.equal(locate(id,root),plain);
+const initial=appended(plain);
+assert.equal(initial.rows.length,0);
+fs.appendFileSync(plain,'{"type":"future"}\n');
+const list=appended(plain,initial.pos);
+assert.equal(list.rows.length,1);assert.equal(parse(list.rows[0]),undefined);
+fs.writeFileSync(plain+'.zstd','');assert.equal(locate(id,root),null);
+for(const f of [plain,plain+'.zstd',future])fs.unlinkSync(f);
+for(const name of [d,path.dirname(d),path.join(root,'sessions'),root])fs.rmdirSync(name);
+console.log('PASS: plain v4 fallback, unknown version, unknown event, ambiguous session.');

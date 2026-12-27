@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup>
+  <OutputType>WinExe</OutputType>
+  <TargetFramework>net8.0-windows</TargetFramework>
+  <UseWPF>true</UseWPF>
+  <Nullable>enable</Nullable>
+  <AssemblyName>WhaleChan</AssemblyName>
+  <Version>0.1.0</Version><RollForward>Major</RollForward><DebugType>none</DebugType><Deterministic>true</Deterministic>
+  <ApplicationManifest>app.manifest</ApplicationManifest>
+  <RestoreSources>$(MSBuildThisFileDirectory)</RestoreSources>
+  <NuGetAudit>false</NuGetAudit>
+ </PropertyGroup>
+</Project>

@@ -1,0 +1,39 @@
+{
+  "name": "dsh-whale-chan",
+  "version": "0.1.0",
+  "description": "Whale Chan · 大肥鱼，Windows 版 DeepSeek Harness 的互动桌宠",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "files": [
+    "index.mjs",
+    "cordis.patch.yml",
+    "runtime",
+    "CREDITS.md",
+    "LICENSE",
+    "README.md"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sharrrr/Whale-Chan.git"
+  }
+}
