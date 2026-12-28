@@ -55,6 +55,7 @@ internal sealed partial class Pet {
     movie.Visibility=Visibility.Visible;sprite.Visibility=Visibility.Hidden;HideBubble();
     Snap(m.id);
   }
+  CheckEdges(folder);
   Console.WriteLine("PASS clicks, 2 loops, 10080 tariff minutes, menus, 14 sheets");
  }
 }

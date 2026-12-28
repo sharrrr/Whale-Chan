@@ -12,15 +12,18 @@
 
 1. 在 DSH 侧栏打开插件 → 添加插件 → 安装第三方插件。填写本仓库的 Git 地址或下方固定版本地址，检查来源后安装。
 2. 启用 Whale Chan 组合包和 `whale-chan` 组件。组件随包默认停用，若页面提示重启请按提示操作。
-3. 如果宿主只支持本地导入，可从 Releases 下载 `dsh-whale-chan-0.1.0.tgz`，解压后选择包含 `package.json` 的 `package` 目录。也可将 Windows zip 完整解压后选择根目录。
-4. 只想先试用，可下载 `Whale-Chan-v0.1.0-windows-x64.zip`，完整解压，打开 DSH 后双击 `launch.cmd`。不要同时启用两份。
+3. 如果宿主只支持本地导入，可从 Releases 下载 `dsh-whale-chan-0.1.1.tgz`，解压后选择包含 `package.json` 的 `package` 目录。也可将 Windows zip 完整解压后选择根目录。
+4. 只想先试用，可下载 `Whale-Chan-v0.1.1-windows-x64.zip`，完整解压，打开 DSH 后双击 `launch.cmd`。不要同时启用两份。
 
 ```text
-https://github.com/sharrrr/Whale-Chan.git#v0.1.0
+https://github.com/sharrrr/Whale-Chan.git#v0.1.1
 ```
 
 ## 玩法
 
+- 按住她慢慢拖向窗口左边或右边，最多能藏住半个身子。只要有一点越过边缘，松手就会倚在那一侧。往窗口内拖就能离开。
+- 快速甩向左右边缘，她会弹回来，晕乎乎地站稳。开启「减少动效」后会直接移到落点。
+- 「深度思考」保留了托腮和回神的动作，自动播放和手动点播时都不会出现四个绿色小气泡。
 - 戳脸七次，再摸头四次。连续摸头有 12 句循环台词。按住 Ctrl 滚轮可以调整大小。
 - 右键选「甩尾拍地」，第 81 帧起 Y 形裂缝随着每次拍击增长。点一下可中断。右键「闹鱼灾」仅在窗口里展示几条爱接话的小鱼，不向任何平台发评论。
 - 公开版使用可追溯来源的表情。想换生气和顶盆图，可把自己有权使用的透明 PNG 放进 `%LOCALAPPDATA%\WhaleChan\overrides`，分别命名为 `angry.png` 和 `basin.png`，单图不超过 8 MiB。重启桌宠生效。

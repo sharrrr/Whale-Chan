@@ -90,7 +90,7 @@ internal sealed partial class Pet {
   }
   var safe=work;safe.Inflate(-4*dpi,-4*dpi);safe.Y+=38*dpi;safe.Height-=38*dpi;
   double side=size*dpi;
-  var anchor=new Rect(pet.X+pet.Width/2-side/2,pet.Bottom-side-5*dpi,side,side);
+  var anchor=new Rect(pet.X+pet.Width/2+bodyShift.X*dpi-side/2,pet.Bottom-side,side,side);
   var rect=CardPosition(safe,anchor,hudWindow.Width*dpi,hudWindow.Height*dpi,9*dpi);
   if(!hudWindow.IsVisible||cardBounds!=rect){
     if(!hudWindow.IsVisible){hudWindow.Left=rect.X/dpi;hudWindow.Top=rect.Y/dpi;hudWindow.Show();}

@@ -50,9 +50,11 @@ internal sealed partial class Pet{
    finally{if(ticket==generation)reading.Remove(i);}
  }
  void StopClip(){
+  bool wasWide=clip=="tail";
   generation++;clip="";manualClip=false;frame=-1;began=0;
   reading.Clear();pages.Clear();movie.Source=null;movie.Visibility=Visibility.Hidden;sprite.Visibility=Visibility.Visible;
   fishUntil=0;school.Children.Clear();
+  if(wasWide)Position();
  }
  void Play(string key,bool manual=true){
   StopClip();CloseHud();HideBubble();
@@ -62,25 +64,31 @@ internal sealed partial class Pet{
     poseUntil=Now+2800;Say(item.quote);return;
   }
   clip=key;length=item.frames;fps=key=="tail"?60:12;manualClip=manual;
+  if(key=="tail")Position();
   poseUntil=0;pose="idle";loadTime=Now;
   if(manual){quietUntil=Now+3200;Say(item.quote);}
-  Request(0);Request(1);WakeMotion();
+  Request(0);Request(key=="mutter"?3:1);WakeMotion();
  }
+ // Frames 27..106 in the source sheet have baked-in speech balloons.
+ // Play the chin-rest, ease out of it, then rejoin the clean closing gesture.
+ const int QuietThoughtFrames=60;
+ static int ThoughtFrame(int tick)=>tick switch{<=26=>tick,<47=>52-tick,_=>107+tick-47};
  void DrawClip(){
    if(!InClip)return;
    if(opt.Motion=="减少动效"||Now-loadTime>19000){StopClip();return;}
    if(began==0){if(!pages.ContainsKey(0))return;began=Now;}
    var elapsed=Now-began;
-   if(elapsed>=length*1000/fps){
+   int tick=(int)(elapsed*fps/1000);
+   if(tick>=(clip=="mutter"?QuietThoughtFrames:length)){
      if(clip=="tail"&&elapsed<10750)return;
      StopClip();return;
    }
-   int next=(int)(elapsed*fps/1000);if(next==frame)return;
+   int next=clip=="mutter"?ThoughtFrame(tick):tick;if(next==frame)return;
    int page=next/30;
    if(!pages.TryGetValue(page,out var atlas)){Request(page);return;}
    if(page!=frame/30||frame<0){
      foreach(var prev in pages.Keys.Where(x=>x<page).ToArray())pages.Remove(prev);
-     Request(page+1);
+     if(clip!="mutter")Request(page+1);
    }
    var cell=new CroppedBitmap(atlas,new Int32Rect(next%6*480,next%30/6*270,480,270));cell.Freeze();
    movie.Source=cell;movie.Visibility=Visibility.Visible;sprite.Visibility=Visibility.Hidden;frame=next;

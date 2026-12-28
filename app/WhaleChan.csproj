@@ -5,7 +5,7 @@
   <UseWPF>true</UseWPF>
   <Nullable>enable</Nullable>
   <AssemblyName>WhaleChan</AssemblyName>
-  <Version>0.1.0</Version><RollForward>Major</RollForward><DebugType>none</DebugType><Deterministic>true</Deterministic>
+  <Version>0.1.1</Version><RollForward>Major</RollForward><DebugType>none</DebugType><Deterministic>true</Deterministic>
   <ApplicationManifest>app.manifest</ApplicationManifest>
   <RestoreSources>$(MSBuildThisFileDirectory)</RestoreSources>
   <NuGetAudit>false</NuGetAudit>

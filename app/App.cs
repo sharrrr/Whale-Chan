@@ -31,6 +31,7 @@ internal sealed class Options {
  public string Talk{get;set;}="话痨";
  public int Rest{get;set;}=30;
  public string Theme{get;set;}="深色";
+ public int Dock{get;set;}
  public double X{get;set;}=1;
  public double Y{get;set;}=-1;
  public static string Folder=>Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"WhaleChan");
@@ -44,7 +45,7 @@ internal sealed class Options {
   try{
    var c=JsonSerializer.Deserialize<Options>(File.ReadAllText(FileName))??new();
    c.Size=Math.Clamp(c.Size,55,160);c.Bubble=Math.Clamp(c.Bubble,65,140);
-   c.X=Math.Clamp(c.X,0,1);c.Y=Math.Clamp(c.Y,-1,1);c.Hover=Math.Clamp(c.Hover,0,10000);
+   c.Dock=Math.Clamp(c.Dock,-1,1);c.X=Math.Clamp(c.X,0,1);c.Y=Math.Clamp(c.Y,-1,1);c.Hover=Math.Clamp(c.Hover,0,10000);
    c.IntervalSeconds=Math.Clamp(c.IntervalSeconds,1,86400);c.Hour=Math.Clamp(c.Hour,0,360);
    c.Day=Math.Clamp(c.Day,0,3000);c.Tokens=Math.Clamp(c.Tokens,0,2000000);
    return c;

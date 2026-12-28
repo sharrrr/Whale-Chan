@@ -26,7 +26,7 @@ internal sealed partial class Pet : Window {
  int count,patCount;
  Rect work;
  double dpi=1,size,baseWidth,baseHeight,bodyHeight;
- DshFocus.Pt start,origin;
+ DshFocus.Pt start;
  long pressedAt;
  double sign=1;
  public Pet(bool offline){
@@ -36,6 +36,9 @@ internal sealed partial class Pet : Window {
   var layer=new Grid{ClipToBounds=true};
   var transforms=new TransformGroup();transforms.Children.Add(scale);transforms.Children.Add(turn);transforms.Children.Add(slide);
   sprite.RenderTransform=transforms;
+  body.RenderTransform=bodyShift;cloud.RenderTransform=captionShift;
+  cloud.SizeChanged+=(s,e)=>AlignCaption();
+  movie.RenderTransform=movieShift;
   RenderOptions.SetBitmapScalingMode(sprite,BitmapScalingMode.Linear);
   PrepareParticles();
   layer.Children.Add(movie);body.Children.Add(sprite);body.Children.Add(sparkles);layer.Children.Add(body);layer.Children.Add(school);cloud.Child=speech;layer.Children.Add(cloud);Content=layer;
@@ -43,7 +46,7 @@ internal sealed partial class Pet : Window {
   body.MouseRightButtonUp+=(s,e)=>{if(!pressed)Menu();e.Handled=true;};
   body.MouseEnter+=(s,e)=>{if(!showingHud)hoverAt=Now;};
   body.MouseLeave+=(s,e)=>{hoverAt=0;if(!showManual)CloseHud();};
-  body.LostMouseCapture+=(s,e)=>{pressed=drag=false;};
+  body.LostMouseCapture+=(s,e)=>{bool canceled=drag;pressed=drag=false;if(canceled)Position();};
   body.MouseWheel+=(s,e)=>{if(Keyboard.Modifiers.HasFlag(ModifierKeys.Control)){
     opt.Size=Math.Clamp(opt.Size+Math.Sign(e.Delta)*5,55,160);Refresh();e.Handled=true;}};
   cloud.MouseLeftButtonUp+=(s,e)=>HideBubble();
@@ -96,7 +99,7 @@ internal sealed partial class Pet : Window {
  void Tick(){
   var now=Now;
   if(Program.Wake.WaitOne(0)){
-    greeted=false;opt.X=1;opt.Y=-1;size=0;nextPoll=0;
+    greeted=false;settleAt=0;opt.Dock=0;opt.X=1;opt.Y=-1;size=0;nextPoll=0;
     if(DshFocus.Latest==null&&!IsVisible)Note("waiting for DSH");
   }
   if(now>=nextHost&&!DshFocus.ValidHost(attached,hostPid)){
@@ -155,7 +158,7 @@ internal sealed partial class Pet : Window {
   string look=now<poseUntil?pose:
     task!=""&&now-lastWork<(task is "happy" or "oops"?2500:7000)?task:
     running?"thinking":now<blinkEnd?"idle-blink":idleKey;
-  UpdateFish(now,look,active);IdleFrame();
+  UpdateFish(now,EdgeLook(look,now),active);IdleFrame();
  }
  void ArrangePet(){
    double w=work.Width/dpi,h=work.Height/dpi;
@@ -164,9 +167,9 @@ internal sealed partial class Pet : Window {
    baseWidth=Math.Min(w-4,Math.Max(254*Math.Clamp(opt.Bubble,65,140)/100d,size*2.36));
    baseHeight=Math.Min(h-6,bodyHeight+106*Math.Clamp(opt.Bubble,65,140)/100d);
    Width=baseWidth;Height=baseHeight;
-   body.Height=bodyHeight;body.Width=Math.Min(baseWidth,size*1.10);body.Margin=new Thickness(0,0,0,5);
+   body.Height=bodyHeight;body.Width=Math.Min(baseWidth,size*1.10);body.Margin=new Thickness(0);
    sprite.Height=size;sprite.Width=Math.Min(size*1.04,body.Width);
-   movie.Width=size*2.34;movie.Height=movie.Width*270/480;movie.Margin=new Thickness(0,0,0,-size*.076+5);
+   movie.Width=size*2.34;movie.Height=movie.Width*270/480;movie.Margin=new Thickness(0,0,0,-size*.076);
    school.Width=baseWidth;school.Height=bodyHeight;
    speech.FontSize=13*Math.Clamp(opt.Bubble,65,140)/100d;
    cloud.MaxWidth=Math.Min(baseWidth-6,254*opt.Bubble/100d);cloud.MaxHeight=baseHeight-size-18;
@@ -176,18 +179,6 @@ internal sealed partial class Pet : Window {
    Position();
  }
  static SolidColorBrush Brush(string hex)=>new((Color)ColorConverter.ConvertFromString(hex));
- (double x,double y,double dx,double dy) Limits(){
-   double x=work.X+2*dpi,y=work.Y+Math.Min(66*dpi,Math.Max(0,work.Height-baseHeight*dpi-6*dpi));
-   double dx=Math.Max(0,work.Width-(baseWidth+4)*dpi);
-   double dy=Math.Max(0,work.Bottom-y-(baseHeight+5)*dpi);
-   return(x,y,dx,dy);
- }
- void Position(){
-   if(handle==0||work.IsEmpty||work.Width<=0)return;
-   var (x,y,dx,dy)=Limits();
-   if(opt.Y<0) y+=Math.Max(0,dy-134*dpi);
-   DshFocus.SetWindowPos(handle,0,(int)Math.Round(x+dx*Math.Clamp(opt.X,0,1)),(int)Math.Round(y+dy*Math.Clamp(opt.Y,0,1)),(int)Math.Round(baseWidth*dpi),(int)Math.Round(baseHeight*dpi),0x14);
- }
  void Say(string msg,int ms=3200,bool manual=false){
    if(showingHud||opt.Silent&&!manual||(!manual&&pose=="angry"&&Now<poseUntil))return;
    speech.Text=msg;bubbleUntil=Now+ms;

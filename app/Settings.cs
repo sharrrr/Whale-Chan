@@ -89,7 +89,7 @@ internal sealed partial class Pet {
     Hint("工作日 09:00–12:00 和 14:00–18:00 显示红色峰价，其余时间显示绿色谷价，周六周日全天谷价。");
     Hint("在 AI 页开启后，悬停时查询 DeepSeek 官方 API 余额，30 秒内复用同一结果。查询失败会标明旧值或暂不可用。");
    }else{
-    TitleText("Whale Chan   0.1.0");
+    TitleText("Whale Chan   0.1.1");
     Hint("摸头点上方，戳脸点下方。连戳七次，再摸四下。想看地裂，右键选「甩尾拍地」。");
     Hint("本地运行，不修改 DSH 配置，不保存对话。关闭 AI 吐槽仍可播放全部动作。");
     Hint("特别感谢上善无形、ZipZipPipe、CrossPet 贡献者、PC2005-cloud、hunmer 和大肥鱼社区。仅供个人非商业使用。");

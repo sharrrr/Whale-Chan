@@ -41,6 +41,7 @@ internal sealed partial class Pet {
      var mih=new WindowInteropHelper(m).Handle;
      var petBox=DshFocus.Bounds(handle);
      if(petBox.IsEmpty){CloseMenu();return;}
+     petBox.Offset(bodyShift.X*dpi,0);
      double margin=4*dpi;
      int width=(int)Math.Min(258*dpi,work.Width-margin*2);
      int height=(int)Math.Min(538*dpi,work.Height-margin*2);
@@ -137,7 +138,7 @@ internal sealed partial class Pet {
    Row("\uE7C1","#B6C5FF","闹鱼灾",FishFlood);
    Row("\uE74F","#FFB48F","不要说话",()=>{opt.Silent=!opt.Silent;Refresh();},opt.Silent?"check":"");
    Row("\uE735",Mint,"AI 吐槽 · API",()=>{opt.Ai=!opt.Ai;Refresh();Say(opt.Ai?"Flash 已开启，会消耗 API 余额。":"Deep～本地台词管够。",3400,true);},opt.Ai?"check":"");
-   Row("\uE744","#A5D6FF","回到右下角",()=>{opt.X=1;opt.Y=-1;Refresh();});
+   Row("\uE744","#A5D6FF","回到右下角",()=>{settleAt=0;opt.Dock=0;opt.X=1;opt.Y=-1;Refresh();});
    stack.Children.Add(Divider());
    Row("\uE713",Muted,"设置…",()=>Dispatcher.BeginInvoke(new Action(()=>Settings())));
    Row("\uE7E8",Muted,"退出大肥鱼",()=>Application.Current.Shutdown());

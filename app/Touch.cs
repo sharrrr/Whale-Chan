@@ -48,7 +48,7 @@ internal sealed partial class Pet {
   var hit=e.GetPosition(body);head=hit.Y<bodyHeight-size*.66;
   sign=hit.X<body.ActualWidth*.46?1:hit.X>body.ActualWidth*.54?-1:-sign;
   StopClip();pressed=true;drag=false;pressedAt=Now;hoverAt=0;HideBubble();
-  DshFocus.GetCursorPos(out start);var pos=DshFocus.Bounds(handle);origin=new DshFocus.Pt{x=(int)pos.X,y=(int)pos.Y};
+  DshFocus.GetCursorPos(out start);BeginGrip();
   compressionLeft=0;
   WakeMotion();
   press.v=Math.Clamp(press.v*.5+(head?5:11),-3,17);speed=Math.Min(0,speed);
@@ -58,15 +58,20 @@ internal sealed partial class Pet {
   if(!pressed||!DshFocus.GetCursorPos(out var p))return;
   double mx=p.x-start.x,my=p.y-start.y;
   if(!drag&&mx*mx+my*my<36*dpi*dpi)return;
-  drag=true;var (x,y,dx,dy)=Limits();
-  opt.X=Math.Clamp((origin.x+mx-x)/Math.Max(1,dx),0,1);
-  opt.Y=Math.Clamp((origin.y+my-y)/Math.Max(1,dy),0,1);Position();
-  pose="surprised";poseUntil=Now+350;
+  DragTo(mx/dpi,my/dpi,Now);
  }
  void Up(object sender,MouseButtonEventArgs e){
-  if(!pressed)return;bool moved=drag;
+  if(!pressed)return;
+  double vx=0;
+  if(DshFocus.GetCursorPos(out var p)){
+    double mx=(p.x-start.x)/dpi,my=(p.y-start.y)/dpi;
+    if(drag||mx*mx+my*my>=36){
+      vx=DragTo(mx,my,Now);
+    }
+  }
+  bool moved=drag;
   pressed=drag=false;body.ReleaseMouseCapture();e.Handled=true;
-  if(moved){WakeMotion();opt.Save();return;}
+  if(moved){ReleaseGrip(vx,Now);opt.Save();return;}
   Touch(head,Math.Clamp((Now-pressedAt)/520d,0,1));
  }
  void Touch(bool pat,double charge=0){
@@ -118,6 +123,7 @@ internal sealed partial class Pet {
   double dt=stamp==0?0:Math.Min((tick-stamp)/(double)Stopwatch.Frequency,.055);
   stamp=tick;
   long now=Now;
+  if(settleAt!=0)Settle(now);
   if(bubbleStart!=0){
     double progress=Math.Clamp((now-bubbleStart)/95d,0,1);
     cloud.Opacity=1-.55*(1-progress)*(1-progress);
@@ -125,13 +131,13 @@ internal sealed partial class Pet {
   }
   if(opt.Motion=="减少动效"){
    compressionLeft=lift=speed=0;press=lean=rock=default;
-   scale.ScaleX=scale.ScaleY=1;slide.X=slide.Y=turn.Angle=0;
+   scale.ScaleX=Facing;scale.ScaleY=1;slide.X=0;slide.Y=-size*.0028*Math.Abs(edgeTilt);turn.Angle=edgeTilt;
    UpdateParticles(long.MaxValue);return;
   }
   double gaze=0;
   if(opt.Gaze&&now-lastTap>900&&!pressed&&DshFocus.GetCursorPos(out var cursor)){
     var area=DshFocus.Bounds(handle);
-    if(!area.IsEmpty)gaze=Math.Clamp((cursor.x-area.X-area.Width*.5)/(size*dpi),-1,1)*1.8;
+    if(!area.IsEmpty)gaze=Math.Clamp((cursor.x-area.X-area.Width*.5-bodyShift.X*dpi)/(size*dpi),-1,1)*1.8;
   }
   while(dt>0){
     double h=Math.Min(dt,1d/240);
@@ -156,8 +162,8 @@ internal sealed partial class Pet {
  void Paint(){
   double c=Math.Clamp(press.x,-.43,1.23);
   double breath=(!pressed&&Now-lastTap>1200)?Math.Sin(Now*.0036)*.007:0;
-  scale.ScaleY=1-.098*c+breath;scale.ScaleX=1+.054*c-breath*.4;
-  turn.Angle=Math.Clamp(lean.x+rock.x,-9,9);slide.X=size*(lean.x*.0025-rock.x*.001);
-  slide.Y=-size*(lift+.00046*Math.Abs(turn.Angle));
+  scale.ScaleY=1-.098*c+breath;scale.ScaleX=Facing*(1+.054*c-breath*.4);
+  turn.Angle=edgeTilt+Math.Clamp(lean.x+rock.x,-9,9);slide.X=size*(lean.x*.0025-rock.x*.001);
+  slide.Y=-edgeHop-size*(lift+.0028*Math.Abs(turn.Angle));
  }
 }
