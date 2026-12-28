@@ -4,6 +4,19 @@
 
 [下载 Windows 版](https://github.com/sharrrr/Whale-Chan/releases/latest) · [素材与署名](CREDITS.md) · [GPT Chan](https://github.com/sharrrr/GPT-Chan)
 
+## 项目缘起与致谢
+
+我们太喜欢 [KCFindstr 的 Hagemi Pet](https://github.com/KCFindstr/hagemi-pet-agy) 了，也想在 DeepSeek Harness 里有一只这样的桌宠，于是做了 Whale Chan。
+
+摸头时的回弹、贴边倚靠、看上下文吐槽、悬停信息卡和设置界面，都大量参考了 Hagemi Pet 的设计。感谢原作者开源分享！如果你也用 Antigravity，推荐去试试原作。
+
+我们给大肥鱼加了 API 余额和峰谷时段提醒，还让她学会了用尾巴把地板拍裂。可这条鱼最关心的还是省钱。摸摸头，她会先问「这个不要钱吧？」再摸几下，她就自己算明白了。
+
+> 「摸头不消耗 Toekn。」<br>
+> 「性价比很高。」
+
+这是一个非官方、非营利的社区项目，欢迎免费使用。立绘和动作的作者、来源及许可见[素材与署名](CREDITS.md)。
+
 <p align="center"><img width="172" alt="待机" src="runtime/assets/idle.png"> <img width="172" alt="敞开吃" src="runtime/assets/feast.png"> <img width="172" alt="鼓脸" src="runtime/assets/puffed.png"> <img width="172" alt="摸头" src="runtime/assets/pat.png"></p>
 
 ## 安装
